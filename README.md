@@ -1,368 +1,532 @@
-# OrderFlow — Retail Order & Inventory Management System
+# 🚀 OrderFlow — 56 Days of Software Engineering
 
-OrderFlow is an incremental retail order and inventory management project designed to explore enterprise software engineering concepts through practical implementation.
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Under_Development-blue?style=for-the-badge)
+![Journey](https://img.shields.io/badge/Journey-56_Days-success?style=for-the-badge)
 
-The project evolves through multiple development phases, starting with core Java and object-oriented programming, progressing through relational database design, REST API architecture, backend development, cloud technologies and software engineering practices.
+## 📖 About the Project
 
-## Project Objectives
+OrderFlow is an evolving Java-based Order Management System developed as part of my **56-day software engineering preparation journey**.
 
-- Strengthen core Java and object-oriented programming skills.
-- Understand real-world retail business operations.
-- Design normalized relational databases.
-- Implement advanced SQL queries for business analytics.
-- Understand REST API architecture and HTTP communication.
-- Develop a scalable backend through incremental improvements.
-- Apply industry-standard software engineering practices.
+The objective of this project is not simply to build an application, but to strengthen my software engineering fundamentals through practical implementation, continuous learning and incremental development.
 
-## Technology Stack
+Instead of building multiple disconnected projects, I will apply newly acquired technical knowledge to a single evolving application.
 
-| Technology | Purpose | Status |
-|---|---|---|
-| Java | Core business logic | Implemented |
-| MySQL | Relational database | Implemented |
-| SQL | Business analytics and transactions | Implemented |
-| Postman | REST API practice | Completed |
-| DummyJSON | External API practice | Completed |
-| Git and GitHub | Version control | In use |
-| Spring Boot | REST API development | Planned |
-| Maven | Dependency management | Planned |
-| Cloud Services | Deployment and scalability | Planned |
+Starting with core Java, the project will gradually evolve as I learn databases, backend development, testing, DevOps and cloud technologies.
 
-## Development Roadmap
+Every major improvement will be documented through Git commits, version updates and learning logs.
 
-### Assignment 1 — Core Java and OOP
+---
 
-**Status: Completed**
+## 🎯 Project Objectives
 
-Implemented a Java-based order management system using object-oriented programming principles.
+- Strengthen programming fundamentals.
+- Master object-oriented programming.
+- Understand and apply SOLID principles.
+- Write clean, reusable and maintainable code.
+- Improve independent problem-solving skills.
+- Learn professional software development practices.
+- Understand application architecture and design decisions.
+- Apply newly acquired technical skills to an existing project.
+- Track my progress throughout the 56-day journey.
 
-#### Features
+---
 
-- Product management
-- Product category management
-- Customer management
-- Inventory management
-- Order creation
-- Order item management
-- Order processing queue
-- Payment processing
-- Custom exception handling
+## 🧠 Development Philosophy
 
-#### Java Concepts Applied
+> Learn → Understand → Implement → Test → Refactor → Document
 
-- Classes and objects
-- Encapsulation
-- Abstraction
-- Interfaces
-- Polymorphism
-- Composition
+The project follows an incremental development approach:
+
+1. Learn a concept from its fundamentals.
+2. Understand its practical applications.
+3. Implement it in OrderFlow wherever appropriate.
+4. Test the implementation and handle edge cases.
+5. Refactor the code when necessary.
+6. Document the changes and commit them to GitHub.
+
+The focus is on understanding how software is built rather than simply completing a feature-rich application.
+
+New technologies will be introduced only after learning their fundamentals.
+
+---
+
+## 📌 Current Version — v1.0
+
+**Core Java Console-Based Order Management System**
+
+The initial version focuses on:
+
+- Object-Oriented Programming
 - Java Collections Framework
-- HashMap
-- HashSet
-- ArrayList
-- Queue
-- Exception handling
-- Separation of responsibilities
+- Custom Exception Handling
+- SOLID Principles
+- Dependency Injection
+- Modular Application Architecture
 
-#### Supported Payment Methods
+---
 
-- Cash
+## ✨ Current Features
+
+### Product Management
+
+- Create and manage products.
+- Search products using unique product IDs.
+- Update product stock.
+- Remove products.
+- Prevent duplicate product IDs.
+- Display available inventory.
+
+### Category Management
+
+- Add and remove categories.
+- Prevent duplicate categories.
+- Search available categories.
+- Display unique product categories.
+
+### Customer Management
+
+- Represent customers using Java objects.
+- Store customer IDs, names and email addresses.
+- Associate customers with orders.
+
+### Order Management
+
+- Create customer orders.
+- Add and remove order items.
+- Calculate item subtotals.
+- Calculate total order amounts.
+- Validate product quantities.
+- Validate cumulative quantities against available stock.
+
+### Order Queue Management
+
+- Place orders into a pending queue.
+- View the next pending order.
+- Process orders using FIFO.
+- Remove successfully processed orders.
+- Retain empty orders when payment validation fails.
+- Monitor pending order counts.
+
+### Payment Management
+
+The application supports five simulated payment methods:
+
 - UPI
 - Credit Card
+- Cash
 - PayPal
 - Reward Points
 
-These payment implementations demonstrate Java interfaces and polymorphism. They do not process real financial transactions.
+Additional functionality includes:
 
-#### Custom Exceptions
+- Simulated credit card refunds.
+- Reward points balance checking.
+- Insufficient reward points validation.
+- Runtime polymorphism through payment interfaces.
 
-- ProductNotFoundException
-- InvalidQuantityException
-- InsufficientStockException
-- EmptyOrderException
+### Exception Handling
 
----
+Custom exceptions handle invalid business operations:
 
-### Assignment 2 — REST API and Database Design
-
-**Status: Implementation and design completed; final assessment pending**
-
-Extended the project with a relational database, advanced SQL operations, REST API specifications and practical HTTP request testing.
-
-#### Relational Database Design
-
-The MySQL database consists of seven tables:
-
-| Table | Responsibility |
-|---|---|
-| categories | Product category information |
-| products | Product details, pricing and inventory |
-| customers | Customer information |
-| orders | Order information and lifecycle |
-| order_items | Products and quantities within orders |
-| payments | Payment records and payment attempts |
-| inventory_audit | History of inventory modifications |
-
-#### Database Relationships
-
-- Categories → Products: One-to-Many
-- Customers → Orders: One-to-Many
-- Orders → Order Items: One-to-Many
-- Products → Order Items: One-to-Many
-- Orders → Payments: One-to-Many
-- Products → Inventory Audit: One-to-Many
-
-#### Database Concepts Applied
-
-- Primary and foreign keys
-- Referential integrity
-- NOT NULL and UNIQUE constraints
-- CHECK and DEFAULT constraints
-- ENUM data types
-- Third Normal Form (3NF) design
-- Historical price preservation
-- Referential restrictions
-- Financial precision using DECIMAL
-
-#### Business Analytics
-
-Implemented seven SQL-based business analytics scenarios:
-
-1. Category-wise inventory valuation
-2. High-value inventory category identification
-3. Products priced above their category average
-4. Inventory stock classification
-5. Category inventory contribution analysis
-6. Top-priced products within each category
-7. Customer purchase and spending analysis
-
-SQL concepts include aggregation, HAVING, correlated subqueries, CASE expressions, Common Table Expressions, window functions and conditional aggregation.
-
-#### Transaction Management
-
-Implemented educational SQL demonstrations covering:
-
-- ACID properties
-- START TRANSACTION
-- COMMIT and ROLLBACK
-- SAVEPOINT
-- Row-level locking using SELECT FOR UPDATE
-- Inventory deduction
-- Dynamic order total calculation
-- Simulated payment recording
-- Order completion
-
-The purchase transaction demonstrates how multiple database operations can be performed atomically when validation and rollback checks are followed.
-
-#### Automated Inventory Auditing
-
-A MySQL AFTER UPDATE trigger automatically records product stock modifications.
-
-Each audit record contains:
-
-- Product identifier
-- Previous stock quantity
-- Updated stock quantity
-- Stock difference
-- Change classification
-- Modification timestamp
-
-The current implementation classifies stock decreases as sales and increases as restocks.
-
-Trigger tests cover stock deductions, restocking, unrelated product updates, unchanged stock values and transaction rollback.
-
-#### REST API Architecture
-
-Designed a resource-oriented REST API using versioned endpoints.
-
-**Base path:** `/api/v1`
-
-| Resource | Planned Base Endpoint |
-|---|---|
-| Categories | /api/v1/categories |
-| Products | /api/v1/products |
-| Customers | /api/v1/customers |
-| Orders | /api/v1/orders |
-| Payments | /api/v1/payments |
-| Inventory | /api/v1/inventory |
-
-Payment creation is designed as a nested resource under orders.
-
-The API documentation covers:
-
-- HTTP methods
-- Resource-oriented endpoint naming
-- Path and query parameters
-- Request and response contracts
-- JSON data structures
-- HTTP status codes
-- Input validation
-- Pagination and sorting
-- Error response formats
-- Payment idempotency
-- Order lifecycle management
-
-These endpoints are currently design specifications and have not yet been implemented using Spring Boot.
-
-#### Postman REST API Practice
-
-Practiced REST API communication using the public DummyJSON API.
-
-The exported Postman collection covers:
-
-- GET requests
-- POST requests
-- PUT requests
-- PATCH requests
-- DELETE requests
-- Query parameters
-- Pagination
-- Sorting
-- Searching
-- Category filtering
-- Field selection
-- Error handling
-- Environment variables
-- JSON request and response analysis
-
-DummyJSON simulates write operations without permanently modifying its dataset. This collection demonstrates REST API fundamentals rather than testing an implemented OrderFlow backend.
+- `InvalidQuantityException`
+- `InsufficientStockException`
+- `ProductNotFoundException`
+- `EmptyOrderException`
 
 ---
 
-## Project Structure
+## 🛠️ Technical Concepts Implemented
 
-    OrderFlow/
-    ├── src/
-    │   └── Java source files
-    │
-    ├── database/
-    │   ├── schema.sql
-    │   ├── seed.sql
-    │   ├── validation.sql
-    │   ├── transaction_seed.sql
-    │   ├── business_queries.sql
-    │   ├── transactions.sql
-    │   ├── triggers.sql
-    │   └── trigger_tests.sql
-    │
-    ├── docs/
-    │   ├── requirements.md
-    │   ├── database-design.md
-    │   ├── api-design.md
-    │   └── api-contract.md
-    │
-    ├── postman/
-    │   ├── OrderFlow.postman_collection.json
-    │   └── OrderFlow.postman_environment.json
-    │
-    ├── .gitignore
-    └── README.md
+| Concept | Practical Implementation |
+|---|---|
+| Classes and Objects | Product, Customer and Order |
+| Encapsulation | Private fields, getters and setters |
+| Abstraction | Payment and service interfaces |
+| Polymorphism | Multiple payment implementations |
+| Composition | Orders containing order items |
+| ArrayList | Managing order items |
+| HashSet | Maintaining unique categories |
+| HashMap | Managing product inventory |
+| Queue | Managing pending orders |
+| ArrayDeque | FIFO order processing |
+| Exception Handling | Custom business exceptions |
+| Dependency Injection | Constructor-based service injection |
 
-## Getting Started
+---
+
+## 🏗️ SOLID Principles
+
+### S — Single Responsibility Principle
+
+Each class has a specific responsibility.
+
+- `Order` — Order-related business logic.
+- `OrderPrinter` — Order presentation.
+- `PaymentService` — Payment processing.
+- `InventoryManager` — Inventory management.
+- `OrderProcessor` — Pending order processing.
+
+### O — Open/Closed Principle
+
+New payment methods can be introduced by implementing the `Payment` interface without modifying the existing payment processing logic.
+
+### L — Liskov Substitution Principle
+
+Payment implementations are designed to be interchangeable through the common `Payment` interface while respecting its expected behaviour.
+
+### I — Interface Segregation Principle
+
+Payment functionality is divided into focused interfaces:
+
+- `Payment`
+- `Refundable`
+- `BalanceCheckable`
+
+Classes implement only the functionality they require.
+
+### D — Dependency Inversion Principle
+
+`OrderProcessor` depends on abstractions instead of directly creating concrete implementations.
+
+- `OrderDisplay`
+- `PaymentProcessor`
+
+Constructor dependency injection is used to provide the required implementations.
+
+---
+
+## 📐 Application Architecture
+
+```mermaid
+classDiagram
+    OrderProcessor --> OrderDisplay
+    OrderProcessor --> PaymentProcessor
+    OrderProcessor --> Order
+
+    OrderDisplay <|.. OrderPrinter
+    PaymentProcessor <|.. PaymentService
+
+    PaymentService --> Payment
+
+    Payment <|.. UPIPayment
+    Payment <|.. CreditCardPayment
+    Payment <|.. CashPayment
+    Payment <|.. PayPalPayment
+    Payment <|.. RewardPointsPayment
+
+    Refundable <|.. CreditCardPayment
+    BalanceCheckable <|.. RewardPointsPayment
+
+    Order *-- OrderItem
+    Order --> Customer
+    OrderItem --> Product
+
+    InventoryManager --> Product
+```
+
+The architecture focuses on separation of concerns, loose coupling, maintainability and extensibility.
+
+---
+
+## 📂 Project Components
+
+The following represents the logical organization of the Java classes.
+
+```text
+OrderFlow/
+│
+├── Domain Models
+│   ├── Product.java
+│   ├── Customer.java
+│   ├── Order.java
+│   └── OrderItem.java
+│
+├── Interfaces
+│   ├── Payment.java
+│   ├── Refundable.java
+│   ├── BalanceCheckable.java
+│   ├── OrderDisplay.java
+│   └── PaymentProcessor.java
+│
+├── Payment Implementations
+│   ├── UPIPayment.java
+│   ├── CreditCardPayment.java
+│   ├── CashPayment.java
+│   ├── PayPalPayment.java
+│   └── RewardPointsPayment.java
+│
+├── Managers and Services
+│   ├── InventoryManager.java
+│   ├── CategoryManager.java
+│   ├── OrderProcessor.java
+│   ├── OrderPrinter.java
+│   └── PaymentService.java
+│
+├── Custom Exceptions
+│   ├── InvalidQuantityException.java
+│   ├── InsufficientStockException.java
+│   ├── ProductNotFoundException.java
+│   └── EmptyOrderException.java
+│
+└── Main.java
+```
+
+---
+
+## 🗺️ Development Roadmap
+
+The project will evolve throughout my 56-day preparation journey.
+
+| Milestone | Learning Component | Implementation | Status |
+|---|---|---|---|
+| 01 | Java OOP | Core domain models | ✅ Implemented |
+| 02 | Java Collections | Inventory, categories and queues | ✅ Implemented |
+| 03 | Exception Handling | Business validation | ✅ Implemented |
+| 04 | SOLID Principles | Modular architecture | ✅ Implemented |
+| 05 | Git and GitHub | Version control | 🟡 In Progress |
+| 06 | SQL | Database design | ⬜ Planned |
+| 07 | JDBC | Database connectivity | ⬜ Planned |
+| 08 | Maven | Dependency management | ⬜ Planned |
+| 09 | JUnit | Automated testing | ⬜ Planned |
+| 10 | Logging | Application diagnostics | ⬜ Planned |
+| 11 | Spring Boot | Backend development | ⬜ Planned |
+| 12 | REST APIs | Application endpoints | ⬜ Planned |
+| 13 | Docker | Containerization | ⬜ Planned |
+| 14 | CI/CD | Automated pipelines | ⬜ Planned |
+| 15 | Cloud Computing | Application deployment | ⬜ Planned |
+
+> This roadmap is flexible. Technologies will be introduced according to my learning progress and their relevance to the project.
+
+---
+
+## 📊 Learning Progress Tracker
+
+### Core Java
+
+- [x] Classes and Objects
+- [x] Encapsulation
+- [x] Abstraction
+- [x] Interfaces
+- [x] Polymorphism
+- [x] Composition
+- [x] ArrayList
+- [x] HashSet
+- [x] HashMap
+- [x] Queue
+- [x] ArrayDeque
+- [x] Custom Exception Handling
+
+### Software Design
+
+- [x] Single Responsibility Principle
+- [x] Open/Closed Principle
+- [x] Liskov Substitution Principle
+- [x] Interface Segregation Principle
+- [x] Dependency Inversion Principle
+- [x] Constructor Dependency Injection
+- [ ] Design Patterns
+- [ ] Advanced Application Architecture
+
+### Version Control
+
+- [ ] Git Fundamentals
+- [ ] Branching and Merging
+- [ ] Pull Requests
+- [ ] Merge Conflict Resolution
+- [ ] Professional Git Workflow
+
+### Database and Backend
+
+- [ ] SQL
+- [ ] Database Design
+- [ ] JDBC
+- [ ] Maven
+- [ ] Spring Boot
+- [ ] REST APIs
+- [ ] Database Integration
+
+### Testing and DevOps
+
+- [ ] Complete Integration Testing
+- [ ] JUnit
+- [ ] Mockito
+- [ ] Logging
+- [ ] Docker
+- [ ] CI/CD
+- [ ] Cloud Deployment
+
+---
+
+## 📝 Development Log
+
+| Entry | Learning Focus | Implementation | Status |
+|---|---|---|---|
+| 001 | Classes and Objects | Product, Customer and Order | ✅ |
+| 002 | Interfaces | Payment abstraction | ✅ |
+| 003 | ArrayList | Order item management | ✅ |
+| 004 | HashSet | Unique category management | ✅ |
+| 005 | HashMap | Product inventory | ✅ |
+| 006 | Queue | FIFO order processing | ✅ |
+| 007 | Exception Handling | Custom business exceptions | ✅ |
+| 008 | SRP | Separation of responsibilities | ✅ |
+| 009 | OCP | Extensible payment methods | ✅ |
+| 010 | LSP | Payment substitutability | ✅ |
+| 011 | ISP | Focused payment interfaces | ✅ |
+| 012 | DIP | Constructor dependency injection | ✅ |
+
+This section will be updated as new concepts are learned and implemented.
+
+---
+
+## 📦 Version History
+
+| Version | Description | Status |
+|---|---|---|
+| v1.0 | Core Java, Collections, Exceptions and SOLID | Current |
+| Future versions | Incremental improvements based on learning | Planned |
+
+---
+
+## 💻 Technology Stack
+
+### Currently Used
+
+- Java
+- Java Collections Framework
+- Object-Oriented Programming
+- SOLID Principles
+
+### Planned Technologies
+
+- SQL
+- JDBC
+- Maven
+- JUnit
+- Spring Boot
+- REST APIs
+- Docker
+- GitHub Actions
+- Cloud Computing
+
+Technologies listed under planned technologies are not currently integrated into the application.
+
+---
+
+## ⚙️ Installation and Execution
 
 ### Prerequisites
 
-- Java Development Kit
-- IntelliJ IDEA or another Java-compatible IDE
-- MySQL 8.0.16 or later
-- MySQL Workbench or a compatible database client
-- Postman
+- Java Development Kit (JDK)
 - Git
+- IntelliJ IDEA or any Java-compatible IDE
 
-### Running the Java Application
+### Clone the Repository
 
-1. Clone or download the repository.
-2. Open the project in IntelliJ IDEA.
-3. Configure the Java Development Kit.
-4. Locate and run Main.java.
+```bash
+git clone https://github.com/Akula-Sonu/OrderFlow.git
+cd OrderFlow
+```
 
-The existing Java application operates independently of the MySQL database. Database integration is planned for a future development phase.
+### Compile the Application
 
-### Database Setup
+Navigate to the directory containing the Java source files.
 
-Execute the following scripts against a fresh development database:
+If all files use the default package:
 
-1. database/schema.sql
-2. database/seed.sql
-3. database/transaction_seed.sql
-4. database/triggers.sql
-5. database/business_queries.sql
+```bash
+javac *.java
+```
 
-Additional testing scripts:
+### Run the Application
 
-- database/validation.sql
-- database/trigger_tests.sql
-- database/transactions.sql
+```bash
+java Main
+```
 
-Constraint validation tests should be executed individually because some intentionally produce database errors.
+Alternatively, open the project in IntelliJ IDEA and run `Main.java`.
 
-Transaction demonstrations require manual verification before committing. Seed and purchase scripts should not be repeatedly executed without understanding their effects.
+---
 
-### Postman Setup
+## 🧪 Testing
 
-1. Open Postman.
-2. Import OrderFlow.postman_collection.json.
-3. Import OrderFlow.postman_environment.json.
-4. Select the OrderFlow Development environment.
-5. Verify that baseUrl is set to https://dummyjson.com.
-6. Execute the saved requests.
+The current `Main.java` contains demonstration scenarios for:
 
-## Technical Documentation
+- Product management
+- Duplicate product validation
+- Category uniqueness
+- Order creation
+- Order total calculation
+- Payment polymorphism
+- FIFO order processing
+- Invalid quantity handling
+- Insufficient stock handling
+- Product-not-found handling
+- Empty order handling
+- Interface segregation
 
-- [Business Requirements](docs/requirements.md)
-- [Database Design](docs/database-design.md)
-- [REST API Design](docs/api-design.md)
-- [API Contracts](docs/api-contract.md)
+Final integration testing is pending.
 
-## Current Architecture
+Automated unit testing will be introduced in a future development milestone.
 
-The project currently contains three independent components:
+---
 
-- Java-based business logic and order management.
-- MySQL database schema, analytics and transaction demonstrations.
-- REST API design documentation and external API practice.
+## ⚠️ Current Limitations
 
-Future development will integrate these components into a unified backend application.
+- Console-based application.
+- In-memory data storage.
+- Data is lost after application termination.
+- Payments and refunds are simulated.
+- Inventory stock is validated but not deducted after payment.
+- Stock is not reserved across pending orders.
+- No database integration.
+- No REST APIs.
+- No frontend.
+- No automated unit tests.
 
-## Future Development
+These limitations are intentional opportunities for future learning and improvement.
 
-- [ ] Spring Boot project initialization
-- [ ] Maven dependency management
-- [ ] REST controllers
-- [ ] Service layer implementation
-- [ ] Repository layer implementation
-- [ ] Java and MySQL integration
-- [ ] Data Transfer Objects
-- [ ] Request validation
-- [ ] Global exception handling
-- [ ] Automated transaction management
-- [ ] Authentication and authorization
-- [ ] Automated API integration testing
-- [ ] Logging and monitoring
-- [ ] Containerization
-- [ ] Cloud deployment
-- [ ] Microservices exploration
+---
 
-## Development Philosophy
+## 🔮 Future Vision
 
-OrderFlow follows an incremental learning approach. Instead of creating disconnected projects for every technology, new concepts are progressively incorporated into the same retail management system.
+OrderFlow will gradually evolve from a simple Java console application into a more complete software system.
 
-Each development phase focuses on understanding the underlying concepts, implementing practical business scenarios, validating functionality and documenting technical decisions.
+Future improvements may include:
 
-## Author
+- Persistent database storage.
+- Improved inventory management.
+- Automated testing.
+- Backend APIs.
+- Authentication and authorization.
+- Application logging.
+- Containerization.
+- Continuous integration and deployment.
+- Cloud deployment.
 
-**Akula Sonu**
+The primary objective will always remain understanding the engineering concepts behind each improvement.
 
-B.Tech — Computer Science and Engineering (Cloud Computing)
+---
 
-SRM Institute of Science and Technology
+## 👨‍💻 About the Developer
 
-Interests: Java, Python, SQL, Backend Engineering, Cloud Computing and Software Engineering.
+**Sonu Akula**
 
-## Project Status
+Computer Science and Engineering student specializing in Cloud Computing at SRM University.
 
-Active development — learning-oriented retail management system.
+This repository documents my journey of transitioning from academic programming to professional software engineering.
 
-Core Java implementation, relational database design, SQL analytics, transaction demonstrations, REST API specifications and Postman practice are available in the current development phase.
+Through OrderFlow, I aim to strengthen my technical fundamentals, improve my problem-solving skills and gain practical experience in building maintainable software systems.
 
-Backend integration is planned for subsequent assignments.
+**GitHub:** [Akula-Sonu](https://github.com/Akula-Sonu)
+
+---
+
+## ⭐ Project Philosophy
+
+> This repository is not just a software project.
+> It is a record of my growth as a software engineer.
+
+**Learning continuously. Building incrementally. Improving consistently.**
